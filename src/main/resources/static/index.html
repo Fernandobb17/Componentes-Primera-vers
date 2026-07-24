@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Control IoT ESP32</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+        <h1>Control Remoto ESP32</h1>
+
+    <!--================================-->
+    <!-- SERVO 1 -->
+    <!--================================-->
+
+    <h2>Servo Habitación 1 (Primer Ventana)</h2>
+
+    <div class="servo-container">
+
+        <div class="servo-base"></div>
+
+        <div id="arm1" class="servo-arm"></div>
+
+    </div>
+
+    <h3>
+
+        Ángulo:
+
+        <span id="angleValue1">90</span>°
+
+    </h3>
+
+    <input
+            type="range"
+            id="slider1"
+            min="0"
+            max="180"
+            value="90">
+
+    <hr>
+
+    <!--================================-->
+    <!-- SERVO 2 -->
+    <!--================================-->
+
+    <h2>Servo Habitación 2 (segunda ventana)</h2>
+
+    <div class="servo-container">
+
+        <div class="servo-base"></div>
+
+        <div id="arm2" class="servo-arm"></div>
+
+    </div>
+
+    <h3>
+
+        Ángulo:
+
+        <span id="angleValue2">90</span>°
+
+    </h3>
+
+    <input
+            type="range"
+            id="slider2"
+            min="0"
+            max="180"
+            value="90">
+
+    <hr>
+
+    <!--================================-->
+    <!-- STEPPER -->
+    <!--================================-->
+
+    <h2>Motor Paso a Paso (Dispensador de comida)</h2>
+
+    <h3>
+
+        Posición:
+
+        <span id="stepperValue">0</span>
+
+    </h3>
+
+    <input
+            type="range"
+            id="stepperSlider"
+            min="0"
+            max="4096"
+            step="64"
+            value="0">
+
+    <hr>
+
+    <!--================================-->
+    <!-- BOMBA -->
+    <!--================================-->
+
+    <h2>Bomba de Agua (Dispensador de agua)</h2>
+
+    <label class="switch">
+
+        <input
+                type="checkbox"
+                id="pumpSwitch">
+
+        <span class="sliderSwitch"></span>
+
+    </label>
+
+    <h3 id="pumpStatus">
+
+        APAGADA
+
+    </h3>
+
+    <hr>
+
+    <!--================================-->
+    <!-- VENTILADORES -->
+    <!--================================-->
+
+    <hr>
+
+    <h2>Ventiladores</h2>
+
+    <h3>Modo Automático</h3>
+
+    <label class="switch">
+
+        <input
+                type="checkbox"
+                id="fanAutomatic">
+
+        <span class="sliderSwitch"></span>
+
+    </label>
+
+    <br><br>
+
+    <h3>Ventilador 1</h3>
+
+    <label class="switch">
+
+        <input
+                type="checkbox"
+                id="fan1Switch">
+
+        <span class="sliderSwitch"></span>
+
+    </label>
+
+    <h3 id="fan1Status">
+
+        APAGADO
+
+    </h3>
+
+    <br>
+
+    <h3>Ventilador 2</h3>
+
+    <label class="switch">
+
+        <input
+                type="checkbox"
+                id="fan2Switch">
+
+        <span class="sliderSwitch"></span>
+
+    </label>
+
+    <h3 id="fan2Status">
+
+        APAGADO
+
+    </h3>
+    
+    <hr>
+
+    <hr>
+    <h2>🌡 Control Climático Automático</h2>
+
+    <div style="background:#f0f0f0; padding:15px; border-radius:10px; margin:10px;">
+        <h3>Umbrales de Activación</h3>
+        <p>🌡 Temperatura: > 28°C</p>
+        <p>💧 Humedad: > 70%</p>
+        <p>🌬 Calidad del Aire: > 2000 (MQ135)</p>
+    </div>
+
+    <div id="climateStatus" style="margin:10px; padding:10px; background:#e8f5e9; border-radius:5px;">
+        <strong>Estado:</strong> <span id="climateMessage">Monitoreando...</span>
+    </div>
+
+        <!--================================-->
+        <!-- DHT11 -->
+        <!--================================-->
+
+        <h2>Sensores DHT11</h2>
+
+        <h3>Habitación 1</h3>
+
+        <p>
+            🌡 Temperatura:
+            <strong><span id="temperature1">0.0</span> °C</strong>
+        </p>
+
+        <p>
+            💧 Humedad:
+            <strong><span id="humidity1">0</span> %</strong>
+        </p>
+
+        <br>
+
+        <h3>Habitación 2</h3>
+
+        <p>
+            🌡 Temperatura:
+            <strong><span id="temperature2">0.0</span> °C</strong>
+        </p>
+
+        <p>
+            💧 Humedad:
+            <strong><span id="humidity2">0</span> %</strong>
+        </p>
+
+        <hr>
+
+    <hr>
+
+    <!--================================-->
+    <!-- MQ135 -->
+    <!--================================-->
+
+    <h2>Calidad del Aire (MQ135)</h2>
+
+    <h3>Habitación 1</h3>
+
+    <p>
+
+        Valor:
+
+        <strong>
+
+            <span id="airQuality1">0</span>
+
+        </strong>
+
+    </p>
+
+    <p>
+
+        Estado:
+
+        <strong id="airState1">
+
+            Excelente
+
+        </strong>
+
+    </p>
+
+    <br>
+
+    <h3>Habitación 2</h3>
+
+    <p>
+
+        Valor:
+
+        <strong>
+
+            <span id="airQuality2">0</span>
+
+        </strong>
+
+    </p>
+
+    <p>
+
+        Estado:
+
+        <strong id="airState2">
+
+            Excelente
+
+        </strong>
+
+    </p>
+
+    <hr>
+
+    <hr>
+
+    <!--================================-->
+    <!-- SENSOR NIVEL DE AGUA -->
+    <!--================================-->
+
+    <h2>Sensor de Nivel de Agua</h2>
+
+    <p>
+
+        Nivel Detectado:
+
+        <strong>
+
+            <span id="waterLevel">0</span>
+
+        </strong>
+
+    </p>
+
+    <p>
+
+        Porcentaje:
+
+        <strong>
+
+            <span id="waterPercent">0</span> %
+
+        </strong>
+
+    </p>
+
+    <p>
+
+        Estado:
+
+        <strong id="waterStatus">
+
+            Vacío
+
+        </strong>
+
+    </p>
+
+    <progress
+            id="waterProgress"
+            value="0"
+            max="100"
+            style="width:100%; height:25px;">
+    </progress>
+
+    <hr>
+
+    <hr>
+
+    <!--================================-->
+    <!-- SENSOR ULTRASÓNICO -->
+    <!--================================-->
+
+    <h2>Depósito de Alimento</h2>
+
+    <p>
+
+        Distancia:
+
+        <strong>
+
+            <span id="foodDistance">0</span> cm
+
+        </strong>
+
+    </p>
+
+    <p>
+
+        Nivel de alimento:
+
+        <strong>
+
+            <span id="foodPercent">0</span> %
+
+        </strong>
+
+    </p>
+
+    <p>
+
+        Estado:
+
+        <strong id="foodStatus">
+
+            Vacío
+
+        </strong>
+
+    </p>
+
+    <progress
+            id="foodProgress"
+            value="0"
+            max="100"
+            style="width:100%; height:25px;">
+    </progress>
+
+    <hr>
+
+    <!--================================-->
+    <!-- AUTOMÁTICO -->
+    <!--================================-->
+
+    <h2>Modo Automático</h2>
+
+    <label class="switch">
+
+        <input
+                type="checkbox"
+                id="automaticSwitch">
+
+        <span class="sliderSwitch"></span>
+
+    </label>
+
+    <hr>
+
+    <!--================================-->
+    <!-- HABITACIÓN 1 -->
+    <!--================================-->
+
+    <h2>Habitación 1</h2>
+
+    <label class="switch">
+
+        <input
+                type="checkbox"
+                id="room1Switch">
+
+        <span class="sliderSwitch"></span>
+
+    </label>
+
+    <h3 id="room1Status">
+
+        APAGADA
+
+    </h3>
+
+    <hr>
+
+    <!--================================-->
+    <!-- HABITACIÓN 2 -->
+    <!--================================-->
+
+    <h2>Habitación 2</h2>
+
+    <label class="switch">
+
+        <input
+                type="checkbox"
+                id="room2Switch">
+
+        <span class="sliderSwitch"></span>
+
+    </label>
+
+    <h3 id="room2Status">
+
+        APAGADA
+
+    </h3>
+
+    <hr>
+
+    <p id="status">
+
+        Esperando...
+
+    </p>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+
+</html>
